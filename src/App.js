@@ -1,23 +1,40 @@
-import logo from './logo.svg';
-import './App.css';
+import { useState } from 'react';
+import { Cabecalho, Hero, Formulario, ListaVagas, Vaga } from './styles';
 
 function App() {
+  const [vagas, setVagas] = useState([]);
+  const [vagaInput, setVagaInput] = useState('');
+
+  const adicionarVaga = (e) => {
+    e.preventDefault();
+    if (!vagaInput) return;
+    setVagas([...vagas, vagaInput]);
+    setVagaInput('');
+  };
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div>
+      <Cabecalho>
+        <h1>Vagas de Emprego</h1>
+      </Cabecalho>
+
+      <Hero>
+        <Formulario onSubmit={adicionarVaga}>
+          <input
+            type="text"
+            placeholder="Nova vaga"
+            value={vagaInput}
+            onChange={(e) => setVagaInput(e.target.value)}
+          />
+          <button type="submit">Adicionar</button>
+        </Formulario>
+
+        <ListaVagas>
+          {vagas.map((vaga, index) => (
+            <Vaga key={index}>{vaga}</Vaga>
+          ))}
+        </ListaVagas>
+      </Hero>
     </div>
   );
 }
